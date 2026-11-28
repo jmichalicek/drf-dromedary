@@ -1,0 +1,10 @@
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: ruff check
+      run: uv run ruff check
+    - name: ruff format
+      run: uv run ruff format --check
+    - name: static analysis
+      run: uv run mypy .
