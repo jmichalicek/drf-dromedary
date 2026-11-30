@@ -17,6 +17,7 @@ def reload_parser(request):
 
     This fixture should be listed before the settings fixture.
     """
+
     def reload():
         importlib.reload(parser)
 

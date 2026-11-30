@@ -27,7 +27,7 @@ jobs:
         run: uv sync
       - parallel:
           - name: Linting
-            run: uv run check
+            run: uv run ruff check
           - name: Formatting
             run: uv run ruff format --check
           - name: Type Checking
