@@ -1,5 +1,5 @@
 # Hidden files
-.*
+# .*
 
 *.py[cod]
 
