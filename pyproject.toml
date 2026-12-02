@@ -67,6 +67,10 @@ drf317dj60 = [{ include-group = "django60" }, { include-group = "drf317" }]
 drf318dj52 = [{ include-group = "django52" }, { include-group = "drf318" }]
 drf318dj60 = [{ include-group = "django60" }, { include-group = "drf318" }]
 drf318dj61 = [{ include-group = "django61" }, { include-group = "drf318" }]
+documentation = [
+    "jinja2>=3.1.6",
+    "mkdocs>=1.6.1",
+]
 
 
 [tool.uv]
