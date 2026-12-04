@@ -8,8 +8,16 @@
    # This is just a quick example to get started.
    # https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html
    jobs:
-     pre_install:
-       - pip install mkdocs-material
+    install:
+      - pip install zensical
+      - pip install mkdocs-include-markdown-plugin
+    build:
+      html:
+        - zensical build
+    post_build:
+      # Copy the built site into the directory Read the Docs publishes.
+      - mkdir -p $READTHEDOCS_OUTPUT/html/
+      - cp --recursive site/* $READTHEDOCS_OUTPUT/html/
 
  mkdocs:
    configuration: mkdocs.yml

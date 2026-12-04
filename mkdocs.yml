@@ -2,7 +2,7 @@ site_name: DRF Dromedary
 site_url: !ENV READTHEDOCS_CANONICAL_URL
 repo_url: https://github.com/jmichalicek/drf-dromedary
 theme:
-  name: material
+  name: classic
   highlightjs: true
 plugins:
   - search
@@ -13,9 +13,9 @@ plugins:
           options:
             docstring_style: google
             merge_init_into_class: false
-markdown_extensions:
-  - markdown_include.include:
-      base_path: .
-  - admonition
+    markdown_extensions:
+      - markdown_include.include:
+          base_path: .
+      - admonition
 extra_javascript:
     - javascript/readthedocs.js
