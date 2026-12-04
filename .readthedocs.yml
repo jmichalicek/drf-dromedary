@@ -1,24 +1,23 @@
- version: 2
+# .readthedocs.yml
+# Read the Docs configuration file
+# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
 
- build:
-   os: "ubuntu-26.04"
-   tools:
-     python: "3"
-   # We recommend using a requirements file for reproducible builds.
-   # This is just a quick example to get started.
-   # https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html
-   jobs:
-    install:
-      - pip install zensical
-      - pip install mkdocs-include-markdown-plugin
-      - pip install mkdocstrings-python
-    build:
-      html:
-        - zensical build
-    post_build:
-      # Copy the built site into the directory Read the Docs publishes.
-      - mkdir -p $READTHEDOCS_OUTPUT/html/
-      - cp --recursive site/* $READTHEDOCS_OUTPUT/html/
+version: 2
 
- mkdocs:
-   configuration: mkdocs.yml
+build:
+  os: ubuntu-26.04
+  tools:
+    python: "3.14"
+
+python:
+  install:
+    - method: uv
+      command: sync
+      groups:
+        - documentation
+
+sphinx:
+  configuration: docs/conf.py
+  fail_on_warning: true
+
+formats: all
