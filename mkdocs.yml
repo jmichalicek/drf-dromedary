@@ -13,9 +13,11 @@ plugins:
           options:
             docstring_style: google
             merge_init_into_class: false
-    markdown_extensions:
-      - markdown_include.include:
-          base_path: .
-      - admonition
+  - include-markdown:
+    base_path: .
+    # markdown_extensions:
+    #   - markdown_include.include:
+    #       base_path: .
+    #   - gh-admonitions
 extra_javascript:
     - javascript/readthedocs.js

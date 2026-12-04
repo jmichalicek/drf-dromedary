@@ -11,6 +11,7 @@
     install:
       - pip install zensical
       - pip install mkdocs-include-markdown-plugin
+      - pip install mkdocstrings-python
     build:
       html:
         - zensical build
