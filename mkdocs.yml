@@ -6,15 +6,14 @@ theme:
   highlightjs: true
 plugins:
   - search
-  - mkdocstrings:
-      handlers:
-        # See: https://mkdocstrings.github.io/python/usage/
-        python:
-          options:
-            docstring_style: google
-            merge_init_into_class: false
-  - include-markdown:
-    base_path: .
+  - mkdocstrings
+      # handlers:
+      #   # See: https://mkdocstrings.github.io/python/usage/
+      #   python:
+      #     options:
+      #       docstring_style: google
+      #       merge_init_into_class: false
+  - include-markdown
     # markdown_extensions:
     #   - markdown_include.include:
     #       base_path: .
