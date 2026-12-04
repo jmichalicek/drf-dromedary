@@ -2,7 +2,7 @@ site_name: DRF Dromedary
 site_url: !ENV READTHEDOCS_CANONICAL_URL
 repo_url: https://github.com/jmichalicek/drf-dromedary
 theme:
-  name: classic
+  name: mkdocs
   highlightjs: true
 plugins:
   - search
