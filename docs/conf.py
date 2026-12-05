@@ -124,6 +124,7 @@ def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, li
         for j, line in enumerate(orig_line_splits):
             # look for admonition key
             for admonition_key, myst_admonition_value in _GITHUB_ADMONITIONS.items():
+                print("admonition_key in line??", admonition_key in line)
                 if admonition_key in line:
                     line = line.replace(admonition_key, ":::{" + myst_admonition_value + "}\n")
                     # start replacing quotes in subsequent lines
