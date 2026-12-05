@@ -118,8 +118,11 @@ _GITHUB_ADMONITIONS = {
 
 import logging
 
+print("DOES THIS OUTPUT?")
+
 logger = logging.getLogger(__name__)
-def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, lines):
+#def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, lines):
+def run_convert_github_admonitions_to_rst(app, filename, lines):
     logger.debug("IN THE CONVERT THING!")
     # loop through lines, replace github admonitions
     for i, orig_line in enumerate(lines):
@@ -147,7 +150,7 @@ def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, li
         # swap line back in original
         lines[i] = "\n".join(orig_line_splits)
 
-
 def setup(app):
     logger.debug("IN SETUP")
-    app.connect("include-read", run_convert_github_admonitions_to_rst)
+    #app.connect("include-read", run_convert_github_admonitions_to_rst)
+    app.connect("source-read", run_convert_github_admonitions_to_rst)
