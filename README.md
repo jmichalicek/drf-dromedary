@@ -211,4 +211,4 @@ $ tox
 
 # License
 
-* Free software: [Non-AI BSD 3-Clause License](LICENSE)
+* Free software: [Non-AI BSD 3-Clause License](./LICENSE)
