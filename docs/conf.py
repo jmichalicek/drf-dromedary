@@ -121,9 +121,9 @@ import logging
 print("DOES THIS OUTPUT?")
 
 logger = logging.getLogger(__name__)
-#def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, lines):
-def run_convert_github_admonitions_to_rst(app, filename, lines):
-    print("IN src read hoook!")
+def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, lines):
+    # def run_convert_github_admonitions_to_rst(app, filename, lines):
+    print("IN include read hoook!")
     # loop through lines, replace github admonitions
     for i, orig_line in enumerate(lines):
         orig_line_splits = orig_line.split("\n")
@@ -153,5 +153,5 @@ def run_convert_github_admonitions_to_rst(app, filename, lines):
 
 def setup(app):
     print("IN SETUP")
-    #app.connect("include-read", run_convert_github_admonitions_to_rst)
-    app.connect("source-read", run_convert_github_admonitions_to_rst)
+    app.connect("include-read", run_convert_github_admonitions_to_rst)
+    # app.connect("source-read", run_convert_github_admonitions_to_rst)
