@@ -123,7 +123,7 @@ print("DOES THIS OUTPUT?")
 logger = logging.getLogger(__name__)
 #def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, lines):
 def run_convert_github_admonitions_to_rst(app, filename, lines):
-    logger.debug("IN THE CONVERT THING!")
+    print("IN THE CONVERT THING!")
     # loop through lines, replace github admonitions
     for i, orig_line in enumerate(lines):
         orig_line_splits = orig_line.split("\n")
@@ -131,7 +131,7 @@ def run_convert_github_admonitions_to_rst(app, filename, lines):
         for j, line in enumerate(orig_line_splits):
             # look for admonition key
             for admonition_key, myst_admonition_value in _GITHUB_ADMONITIONS.items():
-                logger.debug(f"admonition_key in line??{admonition_key in line}")
+                print(f"admonition_key in line??{admonition_key in line}")
                 if admonition_key in line:
                     line = line.replace(admonition_key, ":::{" + myst_admonition_value + "}\n")
                     # start replacing quotes in subsequent lines
