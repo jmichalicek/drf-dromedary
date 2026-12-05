@@ -151,6 +151,6 @@ def run_convert_github_admonitions_to_rst(app, filename, lines):
         lines[i] = "\n".join(orig_line_splits)
 
 def setup(app):
-    logger.debug("IN SETUP")
+    print("IN SETUP")
     #app.connect("include-read", run_convert_github_admonitions_to_rst)
     app.connect("source-read", run_convert_github_admonitions_to_rst)
