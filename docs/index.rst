@@ -1,4 +1,4 @@
-.. include:: ../README.md
+.. include:: test.md
    :parser: myst_parser.sphinx_
 
 Indices and tables
