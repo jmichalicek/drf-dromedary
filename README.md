@@ -21,7 +21,7 @@ At the command line:
 $ pip install drf-dromedary
 ```
 
-Add the render and parser to your django settings file.
+Add the renderer and parser to your django settings file.
 
 ```python
 # ...
@@ -42,7 +42,7 @@ REST_FRAMEWORK = {
 # ...
 ```
 
-Add query param middleware to django settings file.
+Add the query param middleware to django settings file.
 
 ```python
 # ...
@@ -56,7 +56,17 @@ MIDDLEWARE = [
 # Swapping Renderers and Parsers
 
 By default the package uses `rest_framework.renderers.JSONRenderer` and `rest_framework.parsers.JSONParser`.
-You can configure a different render in the settings.
+You can configure a different render in the settings. CamelCaseJSONRenderer and CamelCaseJSONParser
+will be subclasses of the class you specify here.
+
+The order of operations for renderers and parsers differs and was chosen to allow for higher performance renderers and parsers to be used to convert to and from Python data structures first.
+
+In the case of `RENDERER_CLASS`, the data will be converted to camelcase first and then passed to the parent class' `render()` method.
+
+For `PARSER_CLASS` the data will be parsed by the super class' `parse()` method first and then converted
+to snake case.
+
+In the cases
 
 ```python
 # ...
@@ -193,7 +203,7 @@ To run the current test suite, execute the following from the root of he project
 $ uv run pytest
 ```
 
-or to test against all combinations of Python, Djanog, and Django REST Framework:
+or to test against all combinations of Python, Django, and Django REST Framework:
 
 ```
 $ tox
@@ -201,4 +211,4 @@ $ tox
 
 # License
 
-* Free software: BSD license
+* Free software: [Non-AI BSD 3-Clause License](./LICENSE)
