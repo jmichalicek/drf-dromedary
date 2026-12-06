@@ -2,7 +2,7 @@
 
 Camel case JSON support for Django REST framework.
 
-> [!NOTE]
+> ![](https://talk.commonmark.org/images/emoji/twitter/mega.png?v=16)
 > DRF Dromedary is a continuation of the work started by [@vbabiy](https://github.com/vbabiy/djangorestframework-camel-case) and other contributors
 >
 > Django REST Framework JSON CamelCase has seen very little activity
