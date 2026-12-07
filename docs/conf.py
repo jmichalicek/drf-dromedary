@@ -51,6 +51,7 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinx.ext.viewcode",
     "myst_parser",
+    "sphinx_copybutton"
 ]
 
 # List of patterns, relative to source directory, that match files and
@@ -105,53 +106,3 @@ intersphinx_mapping = {
         "https://docs.djangoproject.com/en/stable/_objects/",
     ),
 }
-
-# Handle github admonitions borrowed from https://github.com/python-project-templates/yardang/blob/b87fed488ac95ac99997d53fcb6cf1807b5f4ab4/yardang/conf.py.j2#L156
-# and discussions at https://github.com/executablebooks/MyST-Parser/issues/845
-_GITHUB_ADMONITIONS = {
-    "> [!NOTE]": "note",
-    "> [!TIP]": "tip",
-    "> [!IMPORTANT]": "important",
-    "> [!WARNING]": "warning",
-    "> [!CAUTION]": "caution",
-}
-
-import logging
-
-print("DOES THIS OUTPUT?")
-
-logger = logging.getLogger(__name__)
-def run_convert_github_admonitions_to_rst(app, relative_path, parent_docname, lines):
-    # def run_convert_github_admonitions_to_rst(app, filename, lines):
-    print("IN include read hoook!")
-    # loop through lines, replace github admonitions
-    for i, orig_line in enumerate(lines):
-        orig_line_splits = orig_line.split("\n")
-        replacing = False
-        for j, line in enumerate(orig_line_splits):
-            # look for admonition key
-            for admonition_key, myst_admonition_value in _GITHUB_ADMONITIONS.items():
-                print(f"admonition_key in line??{admonition_key in line}")
-                print(line)
-                if admonition_key in line:
-                    line = line.replace(admonition_key, ":::{" + myst_admonition_value + "}\n")
-                    # start replacing quotes in subsequent lines
-                    replacing = True
-                    break
-            else:
-                # replace indent to match directive
-                if replacing and "> " in line:
-                    line = line.replace("> ", "  ")
-                elif replacing:
-                    # missing "> ", so stop replacing and terminate directive
-                    line = f"\n:::\n{line}"
-                    replacing = False
-            # swap line back in splits
-            orig_line_splits[j] = line
-        # swap line back in original
-        lines[i] = "\n".join(orig_line_splits)
-
-def setup(app):
-    print("IN SETUP")
-    app.connect("include-read", run_convert_github_admonitions_to_rst)
-    # app.connect("source-read", run_convert_github_admonitions_to_rst)
