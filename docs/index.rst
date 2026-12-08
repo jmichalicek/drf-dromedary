@@ -13,6 +13,15 @@ Camel case JSON support for Django REST framework.
    current versions and to take advantage of language and packaging
    ecosystem improvements.
 
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Contents:
+
+  renderers
+  parsers
+  utils
+
 Installation
 ============
 
