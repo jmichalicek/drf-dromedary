@@ -14,6 +14,7 @@ class UnderscoreizeSettings(TypedDict, total=False):
     """
     Settings which control how `underscoreize()` and `camelize()` behave
     """
+
     no_underscore_before_number: bool
     ignore_fields: Iterable[str] | None
     ignore_keys: Iterable[str] | None
@@ -23,6 +24,7 @@ class SettingsDict(TypedDict, total=False):
     """
     Settings which determine how drf-dromedary works intended to be setting in Django settings.
     """
+
     RENDERER_CLASS: str
     PARSER_CLASS: str
     JSON_UNDERSCOREIZE: UnderscoreizeSettings
