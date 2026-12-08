@@ -12,8 +12,8 @@ from rest_framework.settings import perform_import
 
 class UnderscoreizeSettings(TypedDict, total=False):
     no_underscore_before_number: bool
-    ignore_fields: list[str] | None
-    ignore_keys: list[str] | None
+    ignore_fields: Iterable[str] | None
+    ignore_keys: Iterable[str] | None
 
 
 class SettingsDict(TypedDict, total=False):

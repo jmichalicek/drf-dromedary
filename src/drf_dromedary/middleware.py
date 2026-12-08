@@ -9,6 +9,10 @@ from drf_dromedary.util import underscoreize
 
 
 class CamelCaseMiddleWare:
+    """
+    Converts camelCase querstring parameter names to snake_case on incoming requests.
+    """
+
     def __init__(self, get_response: Callable[[HttpRequest], HttpResponseBase]):
         self.get_response = get_response
 

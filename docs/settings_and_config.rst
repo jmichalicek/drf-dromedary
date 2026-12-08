@@ -2,7 +2,7 @@ Settings and Configuration
 ==========================
 
 Swapping Renderers and Parsers
-==============================
+------------------------------
 
 By default the package uses ``rest_framework.renderers.JSONRenderer`` and ``rest_framework.parsers.JSONParser``.
 You can configure a different render in the settings. CamelCaseJSONRenderer and CamelCaseJSONParser
@@ -27,14 +27,92 @@ In the cases
    # ...
 
 Underscoreize Options
-=====================
+---------------------
 
-**No Underscore Before Number**
+No Underscore Before Number
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-As raised in ``this comment <https://github.com/krasa/StringManipulation/issues/8#issuecomment-121203018>`` there are two conventions of snake case.
+As raised in `this comment <https://github.com/krasa/StringManipulation/issues/8#issuecomment-121203018>`_ there are two conventions of snake case.
 
 .. code-block:: text
 
    # Case 1 (Package default)
    v2Counter -> v_2_counter
    fooBar2 -> foo_bar_2
+
+
+Ignore Fields
+^^^^^^^^^^^^^
+
+You can also specify fields which should not have their data changed.
+The specified field(s) would still have their name change, but there would be no recursion.
+For example:
+
+.. code-block:: python
+
+   data = {"my_key": {"do_not_change": 1}}
+
+Would become:
+
+.. code-block:: python
+
+   {"myKey": {"doNotChange": 1}}
+
+However, if you set in your settings:
+
+.. code-block:: python
+
+   JSON_CAMEL_CASE = {
+       # ...
+       "JSON_UNDERSCOREIZE": {
+           # ...
+           "ignore_fields": ("my_key",),
+           # ...
+       },
+       # ...
+   }
+
+The ``my_key`` field would not have its data changed:
+
+.. code-block:: python
+
+   {"myKey": {"do_not_change": 1}}
+
+Ignore Keys
+^^^^^^^^^^^
+
+You can also specify keys which should *not* be renamed.
+The specified field(s) would still change (even recursively).
+For example:
+
+.. code-block:: python
+
+   data = {"unchanging_key": {"change_me": 1}}
+
+Would become:
+
+.. code-block:: python
+
+   {"unchangingKey": {"changeMe": 1}}
+
+However, if you set in your settings:
+
+.. code-block:: python
+
+   JSON_CAMEL_CASE = {
+       # ...
+       "JSON_UNDERSCOREIZE": {
+           # ...
+           "ignore_keys": ("unchanging_key",),
+           # ...
+       },
+       # ...
+   }
+
+The ``unchanging_key`` field would not be renamed:
+
+.. code-block:: python
+
+   {"unchanging_key": {"changeMe": 1}}
+
+ignore\_keys and ignore\_fields can be applied to the same key if required.

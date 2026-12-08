@@ -4,6 +4,7 @@ from copy import deepcopy
 
 from django.http import QueryDict
 
+from drf_dromedary.settings import UnderscoreizeSettings
 from drf_dromedary.util import underscoreize
 
 
@@ -52,7 +53,7 @@ def test_camel_to_under_keys():
 def test_camel_to_under_keys_with_no_underscore_before_number():
     data = {"noUnderscoreBefore123": 1}
     output = {"no_underscore_before123": 1}
-    options = {"no_underscore_before_number": True}
+    options: UnderscoreizeSettings = {"no_underscore_before_number": True}
     assert underscoreize(data, **options) == output
 
 

@@ -52,8 +52,8 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.intersphinx",
     "sphinx.ext.viewcode",
-    "myst_parser",
-    "sphinx_copybutton"
+    "sphinx_copybutton",
+    "sphinx_autodoc_typehints",
 ]
 
 # List of patterns, relative to source directory, that match files and
@@ -63,7 +63,8 @@ exclude_patterns = [
     "_build",
 ]
 
-autodoc_typehints = "description"
+# autodoc_typehints = "description"
+always_document_param_types = True
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -84,6 +85,7 @@ html_theme_options = {
     "source_repository": "https://github.com/jmichalicek/drf-dromedary/",
     "source_branch": "main",
     "source_directory": "docs/",
+    "top_of_page_buttons": [],
 }
 
 # -- Options for LaTeX output ------------------------------------------
@@ -107,4 +109,5 @@ intersphinx_mapping = {
         "https://docs.djangoproject.com/en/stable/",
         "https://docs.djangoproject.com/en/stable/_objects/",
     ),
+    "python": ("https://docs.python.org/3", None),
 }

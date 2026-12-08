@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import re
 from collections import OrderedDict
-from collections.abc import Iterable, Mapping
-from typing import Any, TypeGuard
+from collections.abc import Iterable
+from typing import Any, TypeGuard, Unpack
 
 from django.core.files import File
 from django.http import QueryDict
@@ -21,7 +21,7 @@ underscoreize_underscore_before_number_re = re.compile(
 )
 
 
-def underscore_to_camel(match: re.Match[str]) -> str:
+def _underscore_to_camel(match: re.Match[str]) -> str:
     """
     Convert <character>_<character> to camelCase <character><CHARACTER>"
 
@@ -39,7 +39,7 @@ def underscore_to_camel(match: re.Match[str]) -> str:
 
 
 def camelize(
-    data: str | bytes | int | Promise | dict[Any, Any] | Iterable[Any], **options: UnderscoreizeSettings
+    data: str | bytes | int | Promise | dict[Any, Any] | Iterable[Any], **options: Unpack[UnderscoreizeSettings]
 ) -> Any:
     """
     Convert a string or complex data structure from snake_case to camelCase
@@ -51,7 +51,6 @@ def camelize(
 
     Returns:
         The passed in data structure with dict keys or the string itself if a str/bytes is passed in converted to camelCase.
-
     """
     # Handle lazy translated strings.
     ignore_fields = options.get("ignore_fields") or ()
@@ -67,7 +66,7 @@ def camelize(
             if isinstance(key, Promise):
                 key = force_str(key)
             if isinstance(key, str) and "_" in key:
-                new_key = re.sub(camelize_re, underscore_to_camel, key)
+                new_key = re.sub(camelize_re, _underscore_to_camel, key)
             else:
                 new_key = key
 
@@ -85,14 +84,14 @@ def camelize(
     return data
 
 
-def get_underscoreize_re(options: Mapping[str, Any]) -> re.Pattern[str]:
+def get_underscoreize_re(options: UnderscoreizeSettings) -> re.Pattern[str]:
     if options.get("no_underscore_before_number"):
         return underscoreize_no_underscore_before_number_re
     else:
         return underscoreize_underscore_before_number_re
 
 
-def camel_to_underscore(name: str, **options: Mapping[str, Any]) -> str:
+def camel_to_underscore(name: str, **options: Unpack[UnderscoreizeSettings]) -> str:
     underscoreize_re = get_underscoreize_re(options)
     return underscoreize_re.sub(r"\1_\2", name).lower().lstrip("_")
 
@@ -104,7 +103,20 @@ def _get_iterable(data: dict[Any, Any]) -> Iterable[Any]:
         return data.items()
 
 
-def underscoreize(data: str | bytes | int | Promise | dict[Any, Any] | Iterable[Any], **options: Any) -> Any:
+def underscoreize(
+    data: str | bytes | int | Promise | dict[Any, Any] | Iterable[Any], **options: Unpack[UnderscoreizeSettings]
+) -> Any:
+    """
+    Converts a string or keys of a complex data structure from camelCase to snake_case
+
+    Args:
+        data: The string, bytes, dict or Iterable to be converted
+        options: The underscoreize settings to use when converting from snake_case to camel_case.
+
+    Returns:
+        The same data structure with data converted
+
+    """
     ignore_fields = options.get("ignore_fields") or ()
     ignore_keys = options.get("ignore_keys") or ()
     if isinstance(data, dict):
