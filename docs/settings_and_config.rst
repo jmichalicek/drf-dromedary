@@ -19,12 +19,10 @@ In the cases
 
 .. code-block:: python
 
-   # ...
    JSON_CAMEL_CASE = {
        "RENDERER_CLASS": "django_orjson.rest_framework.JSONRenderer",
        "PARSER_CLASS": "django_orjson.rest_framework.JSONParser",
    }
-   # ...
 
 Underscoreize Options
 ---------------------
@@ -63,13 +61,9 @@ However, if you set in your settings:
 .. code-block:: python
 
    JSON_CAMEL_CASE = {
-       # ...
        "JSON_UNDERSCOREIZE": {
-           # ...
            "ignore_fields": ("my_key",),
-           # ...
        },
-       # ...
    }
 
 The ``my_key`` field would not have its data changed:
@@ -100,13 +94,9 @@ However, if you set in your settings:
 .. code-block:: python
 
    JSON_CAMEL_CASE = {
-       # ...
        "JSON_UNDERSCOREIZE": {
-           # ...
            "ignore_keys": ("unchanging_key",),
-           # ...
        },
-       # ...
    }
 
 The ``unchanging_key`` field would not be renamed:

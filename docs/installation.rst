@@ -10,8 +10,6 @@ At the command line:
 Add the renderer and parser to your django settings file.
 
 .. code-block:: python
-
-   # ...
    REST_FRAMEWORK = {
        "DEFAULT_RENDERER_CLASSES": (
            "drf_dromedary.render.CamelCaseJSONRenderer",
@@ -26,15 +24,12 @@ Add the renderer and parser to your django settings file.
            # Any other parsers
        ),
    }
-   # ...
 
 Add the query param middleware to django settings file.
 
 .. code-block:: python
 
-   # ...
    MIDDLEWARE = [
        # Any other middleware
        "drf_dromedary.middleware.CamelCaseMiddleWare",
    ]
-   # ...
