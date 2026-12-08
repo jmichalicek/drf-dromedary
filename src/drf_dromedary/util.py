@@ -11,6 +11,7 @@ from django.utils.datastructures import MultiValueDict
 from django.utils.encoding import force_str
 from django.utils.functional import Promise
 from rest_framework.utils.serializer_helpers import ReturnDict
+
 from drf_dromedary.settings import UnderscoreizeSettings
 
 camelize_re = re.compile(r"[a-z0-9]?_[a-z0-9]")
@@ -37,7 +38,9 @@ def underscore_to_camel(match: re.Match[str]) -> str:
         return group[1].upper()
 
 
-def camelize(data: str | bytes | int | Promise | dict[Any, Any] | Iterable[Any], **options: UnderscoreizeSettings) -> Any:
+def camelize(
+    data: str | bytes | int | Promise | dict[Any, Any] | Iterable[Any], **options: UnderscoreizeSettings
+) -> Any:
     """
     Convert a string or complex data structure from snake_case to camelCase
 

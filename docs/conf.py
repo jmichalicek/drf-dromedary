@@ -25,6 +25,7 @@ if not settings.configured:
         REST_FRAMEWORK={},
     )
 
+
 # -- Project information -----------------------------------------------------
 
 with (here / ".." / "pyproject.toml").open("rb") as fp:
@@ -47,6 +48,7 @@ release = version
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = [
+    "sphinx.ext.napoleon",
     "sphinx.ext.autodoc",
     "sphinx.ext.intersphinx",
     "sphinx.ext.viewcode",
