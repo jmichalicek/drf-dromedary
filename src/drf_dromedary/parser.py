@@ -27,6 +27,9 @@ class CamelCaseJSONParser(api_settings.PARSER_CLASS):  # type: ignore[misc, name
     def parse(
         self, stream: IO[Any], media_type: str | None = None, parser_context: Mapping[str, Any] | None = None
     ) -> Any:
+        """
+        Parses the incoming bytestream as JSON and returns the resulting data with keys converted to snake_case.
+        """
 
         try:
             return underscoreize(super().parse(stream, media_type, parser_context), **self.json_underscoreize)
@@ -42,6 +45,10 @@ class CamelCaseFormParser(FormParser):
     def parse(
         self, stream: IO[Any], media_type: str | None = None, parser_context: Mapping[str, Any] | None = None
     ) -> _ImmutableQueryDict:
+        """
+        Parses the incoming bytestream as a URL encoded form,
+        and returns the resulting QueryDict with parameter names converted to snake_case.
+        """
         return underscoreize(  # type: ignore[no-any-return]
             super().parse(stream, media_type, parser_context),
             **api_settings.JSON_UNDERSCOREIZE,
