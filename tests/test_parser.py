@@ -3,7 +3,9 @@ import io
 import json
 
 import pytest
+from django.core.files.uploadedfile import InMemoryUploadedFile
 from rest_framework.parsers import JSONParser
+from rest_framework.test import APIRequestFactory
 
 from drf_dromedary import parser
 from tests.parser import AddsFooCustomParser
@@ -71,3 +73,17 @@ def test_parser_custom_parent_class(reload_parser, settings):
         "foo_key_and_val_4a_float": 2.345,
         "foo_dict_key": {"inner_key": "val"},
     }
+
+
+def test_multipart_parser_underscoreize():
+    p = parser.CamelCaseMultiPartParser()
+    request = APIRequestFactory().post(
+        "/", data={"textData": "some text", "anUploadedFile": io.BytesIO(b"")}, format="multipart"
+    )
+    data_and_files = p.parse(
+        io.BytesIO(request.body), request.headers["content-type"], parser_context={"request": request}
+    )
+
+    assert data_and_files.data.dict() == {"text_data": "some text"}
+    assert "an_uploaded_file" in data_and_files.files
+    assert isinstance(data_and_files.files["an_uploaded_file"], InMemoryUploadedFile)
