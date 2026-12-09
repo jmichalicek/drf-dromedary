@@ -10,6 +10,7 @@ At the command line:
 Add the renderer and parser to your django settings file.
 
 .. code-block:: python
+    
    REST_FRAMEWORK = {
        "DEFAULT_RENDERER_CLASSES": (
            "drf_dromedary.render.CamelCaseJSONRenderer",
