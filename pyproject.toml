@@ -36,6 +36,7 @@ build-backend = "uv_build"
 
 [project.urls]
 Homepage = "https://github.com/jmichalicek/drf-dromedary"
+Documentation = "https://drf-dromedary.readthedocs.io/"
 
 [dependency-groups]
 test = [
