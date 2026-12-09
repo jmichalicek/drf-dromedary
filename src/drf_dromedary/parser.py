@@ -3,9 +3,6 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import IO, TYPE_CHECKING, Any
 
-from django.http.multipartparser import (
-    MultiPartParserError,
-)
 from django.utils.datastructures import MultiValueDict
 from rest_framework.exceptions import ParseError
 from rest_framework.parsers import DataAndFiles, FormParser, MultiPartParser
@@ -60,8 +57,6 @@ class CamelCaseMultiPartParser(MultiPartParser):
     Parser for multipart form data, which may include file data.
     """
 
-    media_type = "multipart/form-data"
-
     def parse(
         self, stream: IO[Any], media_type: str | None = None, parser_context: Mapping[str, Any] | None = None
     ) -> DataAndFiles[_ImmutableQueryDict, MultiValueDict[Any, Any]]:
@@ -72,15 +67,7 @@ class CamelCaseMultiPartParser(MultiPartParser):
         `.data` will be a `QueryDict` containing all the form parameters.
         `.files` will be a `QueryDict` containing all the form files.
         """
-        parser_context = parser_context or {}
-        request = parser_context["request"]
-        meta = request.META.copy()
-        meta["CONTENT_TYPE"] = media_type
-
-        try:
-            data_and_files = super().parse(stream, media_type, parser_context)
-            data_and_files.data = underscoreize(data_and_files.data, **api_settings.JSON_UNDERSCOREIZE)
-            data_and_files.files = underscoreize(data_and_files.files, **api_settings.JSON_UNDERSCOREIZE)
-            return data_and_files
-        except MultiPartParserError as exc:
-            raise ParseError(f"Multipart form parse error - {exc}")
+        data_and_files = super().parse(stream, media_type, parser_context)
+        data_and_files.data = underscoreize(data_and_files.data, **api_settings.JSON_UNDERSCOREIZE)
+        data_and_files.files = underscoreize(data_and_files.files, **api_settings.JSON_UNDERSCOREIZE)
+        return data_and_files
