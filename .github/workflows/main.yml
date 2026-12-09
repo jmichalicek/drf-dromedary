@@ -3,12 +3,17 @@ name: Test
 on:
   push:
     branches:
-      - main
+    - main
+    tags:
+    - '**'
   pull_request:
-    branches:
-      - "*"
+
+concurrency:
+  group: ${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  tests:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -34,3 +39,26 @@ jobs:
             run: uv run mypy .
           - name: Run tox for ${{ matrix.python-version }}
             run: uvx --with tox-uv tox run -f py$(echo ${{ matrix.python-version }} | tr -d .)
+
+  release:
+    needs: [tests]
+    if: success() && startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      with:
+        enable-cache: false
+
+    - name: Build
+      run: uv build
+
+    - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
